@@ -1,0 +1,52 @@
+{
+  "bookings": [
+    {
+      "bookingId": "SW-DEMO-0001",
+      "username": "demo_patron",
+      "showId": "show-2",
+      "eventName": "Interstellar Odyssey (IMAX)",
+      "date": "2026-12-12",
+      "time": "21:15",
+      "venue": "Grand Cinema - Hall 1",
+      "seats": ["D5", "D6"],
+      "totalSeats": 2,
+      "status": "CONFIRMED",
+      "createdAt": "2026-12-01T10:00:00Z"
+    },
+    {
+      "bookingId": "SW-DEMO-0002",
+      "username": "demo_patron",
+      "showId": "show-2",
+      "eventName": "Interstellar Odyssey (IMAX)",
+      "date": "2026-12-12",
+      "time": "21:15",
+      "venue": "Grand Cinema - Hall 1",
+      "seats": ["E5", "E6", "E7"],
+      "totalSeats": 3,
+      "status": "CONFIRMED",
+      "createdAt": "2026-12-01T10:05:00Z"
+    },
+    {
+      "bookingId": "SW-DEMO-0003",
+      "username": "demo_patron",
+      "showId": "show-3",
+      "eventName": "Acoustic Nights: Symphony Live",
+      "date": "2026-12-14",
+      "time": "19:30",
+      "venue": "Harmony Auditorium",
+      "seats": [
+        "A1", "A3", "A4", "A5", "A6", "A7", "A9", "A10",
+        "B1", "B2", "B4", "B5", "B6", "B8", "B9", "B10",
+        "C1", "C2", "C3", "C5", "C6", "C7", "C9", "C10",
+        "D1", "D3", "D4", "D7", "D8", "D10",
+        "E1", "E2", "E4", "E5", "E6", "E8", "E9", "E10",
+        "F1", "F2", "F3", "F5", "F6", "F7", "F9", "F10",
+        "G1", "G2", "G3", "G4", "G6", "G7", "G8", "G9", "G10",
+        "H1", "H2", "H3", "H4", "H5", "H6", "H7", "H8", "H9", "H10"
+      ],
+      "totalSeats": 65,
+      "status": "CONFIRMED",
+      "createdAt": "2026-12-01T10:10:00Z"
+    }
+  ]
+}

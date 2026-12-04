@@ -1,0 +1,14 @@
+{
+  "users": [
+    {
+      "username": "admin",
+      "passwordHash": "pbkdf2_sha256$100000$3ca963005cfdc95cc8d0e03e187004a8$3d749d6886097e79697f57ef52c39f07d31d40e7f80c9bcfd092343303954356",
+      "displayName": "Admin User"
+    },
+    {
+      "username": "user2",
+      "passwordHash": "pbkdf2_sha256$100000$8e8cf7ba62a2b17c1864f2890271d351$1f29a8d130af5956a4547263c0c7a4dc63bffb22004284a5b54be942c2f75276",
+      "displayName": "Guest Two"
+    }
+  ]
+}

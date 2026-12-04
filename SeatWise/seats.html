@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Seats – SeatWise</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="events.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">SW</span>
+        <span>SeatWise</span>
+      </a>
+      <nav class="header-nav" aria-label="User navigation">
+        <span id="user-badge" class="user-badge">Signed in</span>
+        <a href="events.html" class="btn btn-secondary">All Events</a>
+        <button type="button" id="logout-btn" class="btn btn-secondary">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="workflow-steps" aria-label="Booking progress">
+    <ol class="step-list">
+      <li class="step-item completed">1. Event Selection</li>
+      <li class="step-item completed">2. Show Selection</li>
+      <li class="step-item active">3. Seat Selection</li>
+      <li class="step-item">4. Booking Summary</li>
+      <li class="step-item">5. Confirmation</li>
+    </ol>
+  </nav>
+
+  <main class="container">
+    <section class="card" style="margin-bottom: 1.25rem;" aria-labelledby="show-heading">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;">
+        <div>
+          <h1 id="show-heading" class="page-title">Loading show details...</h1>
+          <p id="show-meta" class="page-subtitle" style="margin-bottom: 0;"></p>
+        </div>
+        <a id="back-to-shows-link" href="events.html" class="btn btn-secondary">&larr; Change Show</a>
+      </div>
+    </section>
+
+    <div id="seats-alert" class="alert alert-error hidden" role="alert" aria-live="assertive"></div>
+    <div id="seats-notice" class="alert alert-warning hidden" role="alert" aria-live="polite"></div>
+
+    <div class="seat-page-layout">
+      <!-- Left: Seating Layout -->
+      <section class="card" aria-labelledby="seating-map-heading">
+        <h2 id="seating-map-heading" style="margin: 0 0 0.75rem; font-size: 1.15rem;">Interactive Seating Layout (80 Seats)</h2>
+
+        <div class="legend" aria-label="Seat status legend">
+          <div class="legend-item">
+            <span class="legend-swatch available" aria-hidden="true">&#9675;</span>
+            <span>Available (Green / Open)</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-swatch selected" aria-hidden="true">&#10003;</span>
+            <span>Selected (Blue / &#10003;)</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-swatch booked" aria-hidden="true">&#10005;</span>
+            <span>Booked (Red / &#10005;)</span>
+          </div>
+        </div>
+
+        <div class="screen-indicator" aria-hidden="true">SCREEN THIS WAY</div>
+
+        <div class="seat-map-scroll">
+          <div id="seat-grid" class="seat-grid-rows" role="group" aria-label="Theatre seating grid, rows A to H, seats 1 to 10">
+            <p>Loading seating map...</p>
+          </div>
+        </div>
+
+        <div class="live-bar" aria-live="polite">
+          <span id="availability-counts">Available: -- | Selected: 0 | Booked: --</span>
+          <span id="live-refresh-info">Live availability refreshes every 3 seconds</span>
+        </div>
+      </section>
+
+      <!-- Right: Automatic Finder + Current Selection -->
+      <aside aria-label="Seat finder and selection summary">
+        <section class="card" aria-labelledby="finder-heading">
+          <h2 id="finder-heading" style="margin: 0 0 0.35rem; font-size: 1.15rem;">Automatic Seat Finder</h2>
+          <p class="page-subtitle" style="margin-bottom: 0.75rem; font-size: 0.9rem;">
+            Enter how many seats you need. SeatWise finds consecutive seats closest to the row centre.
+          </p>
+
+          <form id="finder-form" class="finder-form" novalidate>
+            <div>
+              <label for="seat-count-input" class="form-label">Number of seats</label>
+              <input
+                type="number"
+                id="seat-count-input"
+                class="form-input-inline"
+                min="1"
+                max="80"
+                value="3"
+                required
+              >
+            </div>
+            <button type="submit" id="find-seats-btn" class="btn btn-primary">Find Best Seats</button>
+          </form>
+
+          <div id="finder-feedback" class="alert hidden" style="margin-top: 0.85rem; margin-bottom: 0;" role="status" aria-live="polite"></div>
+
+          <div id="alternative-confirm-box" class="alternative-box hidden" role="region" aria-live="polite">
+            <p id="alternative-reason"></p>
+            <p><strong>Suggested alternative seats:</strong> <span id="alternative-seats-text"></span></p>
+            <div class="button-row" style="margin-top: 0.75rem;">
+              <button type="button" id="accept-alternative-btn" class="btn btn-primary">Select Alternative Seats</button>
+              <button type="button" id="decline-alternative-btn" class="btn btn-secondary">Keep Current Selection</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="selection-heading">
+          <h2 id="selection-heading" style="margin: 0 0 0.5rem; font-size: 1.15rem;">Your Selection</h2>
+          <p style="margin: 0.35rem 0;">
+            <strong>Selected count:</strong> <span id="selected-count">0</span>
+          </p>
+          <div style="margin: 0.5rem 0 0.75rem;">
+            <strong>Selected seats:</strong>
+            <div id="selected-seats-list" class="seat-chips" style="margin-top: 0.4rem;">
+              <span style="color: var(--text-muted);">None selected</span>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button type="button" id="proceed-summary-btn" class="btn btn-success btn-full" disabled>
+              Proceed to Booking Summary
+            </button>
+            <button type="button" id="clear-selection-btn" class="btn btn-secondary btn-full" disabled>
+              Clear Selection
+            </button>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script src="js/seats.js"></script>
+</body>
+</html>

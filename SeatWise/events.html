@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events &amp; Shows – SeatWise</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="events.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">SW</span>
+        <span>SeatWise</span>
+      </a>
+      <nav class="header-nav" aria-label="User navigation">
+        <span id="user-badge" class="user-badge">Signed in</span>
+        <button type="button" id="logout-btn" class="btn btn-secondary">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="workflow-steps" aria-label="Booking progress">
+    <ol class="step-list">
+      <li id="step-events" class="step-item active">1. Event Selection</li>
+      <li id="step-shows" class="step-item">2. Show Selection</li>
+      <li class="step-item">3. Seat Selection</li>
+      <li class="step-item">4. Booking Summary</li>
+      <li class="step-item">5. Confirmation</li>
+    </ol>
+  </nav>
+
+  <main class="container">
+    <div id="events-error" class="alert alert-error hidden" role="alert"></div>
+
+    <!-- Step 1: Home / Event Selection -->
+    <section id="events-section" aria-labelledby="welcome-heading">
+      <div class="card">
+        <h1 id="welcome-heading" class="page-title">Welcome to SeatWise</h1>
+        <p id="welcome-subtitle" class="page-subtitle">
+          Choose an event below to view its available showtimes and reserve your seats.
+        </p>
+        <div id="events-grid" class="events-grid" aria-live="polite">
+          <p>Loading available events...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 2: Show Selection for Chosen Event -->
+    <section id="shows-section" class="hidden" aria-labelledby="selected-event-heading">
+      <div class="card">
+        <button type="button" id="back-to-events-btn" class="btn btn-secondary" style="margin-bottom: 1rem;">
+          &larr; Back to All Events
+        </button>
+        <span id="selected-event-category" class="event-category"></span>
+        <h1 id="selected-event-heading" class="page-title"></h1>
+        <p id="selected-event-desc" class="page-subtitle"></p>
+        <h2 style="font-size: 1.15rem; margin: 1rem 0 0.5rem;">Select a Showtime</h2>
+        <div id="shows-list" class="shows-list"></div>
+      </div>
+    </section>
+
+    <!-- User's Confirmed Bookings -->
+    <section id="my-bookings-section" class="card hidden" style="margin-top: 1.5rem;" aria-labelledby="my-bookings-heading">
+      <h2 id="my-bookings-heading" style="margin: 0 0 0.35rem; font-size: 1.2rem;">Your Confirmed Bookings</h2>
+      <p class="page-subtitle" style="margin-bottom: 0.75rem;">Saved bookings remain preserved across server restarts.</p>
+      <div id="my-bookings-list" class="bookings-list"></div>
+    </section>
+  </main>
+
+  <script src="js/events.js"></script>
+</body>
+</html>

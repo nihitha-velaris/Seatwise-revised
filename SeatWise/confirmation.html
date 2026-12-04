@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Confirmation – SeatWise</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="events.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">SW</span>
+        <span>SeatWise</span>
+      </a>
+      <nav class="header-nav" aria-label="User navigation">
+        <span id="user-badge" class="user-badge">Signed in</span>
+        <button type="button" id="logout-btn" class="btn btn-secondary">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="workflow-steps" aria-label="Booking progress">
+    <ol class="step-list">
+      <li class="step-item completed">1. Event Selection</li>
+      <li class="step-item completed">2. Show Selection</li>
+      <li class="step-item completed">3. Seat Selection</li>
+      <li class="step-item completed">4. Booking Summary</li>
+      <li class="step-item active">5. Confirmation</li>
+    </ol>
+  </nav>
+
+  <main class="narrow-container" style="max-width: 680px;">
+    <section class="card" aria-labelledby="confirmation-heading">
+      <h1 id="confirmation-heading" class="page-title">Booking Confirmation</h1>
+      <p class="page-subtitle">Your seats have been reserved and saved.</p>
+
+      <div id="confirmation-error" class="alert alert-error hidden" role="alert" aria-live="assertive"></div>
+
+      <table class="details-table" id="confirmation-table">
+        <tbody>
+          <tr>
+            <th scope="row">Booking ID</th>
+            <td id="conf-id"><strong>Loading...</strong></td>
+          </tr>
+          <tr>
+            <th scope="row">Booking Status</th>
+            <td id="conf-status"><span class="status-badge">CONFIRMED</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Customer Username</th>
+            <td id="conf-username">--</td>
+          </tr>
+          <tr>
+            <th scope="row">Event Name</th>
+            <td id="conf-event">--</td>
+          </tr>
+          <tr>
+            <th scope="row">Date &amp; Time</th>
+            <td id="conf-datetime">--</td>
+          </tr>
+          <tr>
+            <th scope="row">Venue</th>
+            <td id="conf-venue">--</td>
+          </tr>
+          <tr>
+            <th scope="row">Confirmed Seat Numbers</th>
+            <td id="conf-seats">--</td>
+          </tr>
+          <tr>
+            <th scope="row">Total Seats</th>
+            <td id="conf-total">--</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="button-row">
+        <a href="events.html" class="btn btn-primary">Return to Home Page</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/booking.js"></script>
+</body>
+</html>

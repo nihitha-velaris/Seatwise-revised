@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login – SeatWise</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">SW</span>
+        <span>SeatWise</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="narrow-container">
+    <section class="card" aria-labelledby="login-heading">
+      <h1 id="login-heading" class="page-title">Sign In to SeatWise</h1>
+      <p class="page-subtitle">Log in to browse events, select a show, and book your seats.</p>
+
+      <div id="login-error" class="alert alert-error hidden" role="alert" aria-live="assertive"></div>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="username" class="form-label">Username</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            class="form-input"
+            autocomplete="username"
+            placeholder="Enter your username"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="password" class="form-label">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            class="form-input"
+            autocomplete="current-password"
+            placeholder="Enter your password"
+            required
+          >
+        </div>
+
+        <button type="submit" id="login-submit" class="btn btn-primary btn-full">
+          Login
+        </button>
+      </form>
+
+      <aside class="demo-hint" aria-label="Demo login credentials">
+        <div><strong>Demo Credentials:</strong> Username: <code>admin</code> | Password: <code>admin123</code></div>
+        <div style="margin-top: 0.35rem;">Second account (for multi-user testing): Username: <code>user2</code> | Password: <code>user123</code></div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="js/login.js"></script>
+</body>
+</html>

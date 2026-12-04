@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Summary – SeatWise</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="events.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">SW</span>
+        <span>SeatWise</span>
+      </a>
+      <nav class="header-nav" aria-label="User navigation">
+        <span id="user-badge" class="user-badge">Signed in</span>
+        <button type="button" id="logout-btn" class="btn btn-secondary">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="workflow-steps" aria-label="Booking progress">
+    <ol class="step-list">
+      <li class="step-item completed">1. Event Selection</li>
+      <li class="step-item completed">2. Show Selection</li>
+      <li class="step-item completed">3. Seat Selection</li>
+      <li class="step-item active">4. Booking Summary</li>
+      <li class="step-item">5. Confirmation</li>
+    </ol>
+  </nav>
+
+  <main class="narrow-container" style="max-width: 680px;">
+    <section class="card" aria-labelledby="summary-heading">
+      <h1 id="summary-heading" class="page-title">Booking Summary</h1>
+      <p class="page-subtitle">Please review your show and seat details carefully before confirming.</p>
+
+      <div id="summary-error" class="alert alert-error hidden" role="alert" aria-live="assertive"></div>
+
+      <table class="details-table" id="summary-table">
+        <tbody>
+          <tr>
+            <th scope="row">Customer Username</th>
+            <td id="sum-username">Loading...</td>
+          </tr>
+          <tr>
+            <th scope="row">Event Name</th>
+            <td id="sum-event">Loading...</td>
+          </tr>
+          <tr>
+            <th scope="row">Date</th>
+            <td id="sum-date">--</td>
+          </tr>
+          <tr>
+            <th scope="row">Showtime</th>
+            <td id="sum-time">--</td>
+          </tr>
+          <tr>
+            <th scope="row">Venue</th>
+            <td id="sum-venue">--</td>
+          </tr>
+          <tr>
+            <th scope="row">Selected Seat Numbers</th>
+            <td id="sum-seats">--</td>
+          </tr>
+          <tr>
+            <th scope="row">Total Number of Seats</th>
+            <td id="sum-total">0</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="button-row">
+        <button type="button" id="confirm-booking-btn" class="btn btn-success">
+          Confirm Booking
+        </button>
+        <button type="button" id="go-back-btn" class="btn btn-secondary">
+          Go Back
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/booking.js"></script>
+</body>
+</html>

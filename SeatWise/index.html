@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SeatWise – Seat Map Booking Engine</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="narrow-container">
+    <section class="card" aria-labelledby="entry-heading">
+      <div class="brand" style="margin-bottom: 1rem;">
+        <span class="brand-mark" aria-hidden="true">SW</span>
+        <span>SeatWise</span>
+      </div>
+      <h1 id="entry-heading" class="page-title">Seat Map Booking Engine</h1>
+      <p id="entry-status" class="page-subtitle">Checking your session...</p>
+      <div class="button-row">
+        <a href="login.html" class="btn btn-primary">Go to Login</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (async function checkSession() {
+      const statusEl = document.getElementById("entry-status");
+      try {
+        const response = await fetch("/api/session", { credentials: "same-origin" });
+        if (response.ok) {
+          window.location.replace("events.html");
+          return;
+        }
+        window.location.replace("login.html");
+      } catch (err) {
+        statusEl.textContent = "Unable to connect to the SeatWise server. Please try again.";
+      }
+    })();
+  </script>
+</body>
+</html>
